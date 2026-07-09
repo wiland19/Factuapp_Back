@@ -6,9 +6,11 @@ class Categorias(Base):
 
     id = Column(Integer, primary_key=True)
     nombre = Column(String(255), nullable=False)
+    descripcion = Column(String(300) , nullable=False)
 
-    def __init__(self, nombre):
+    def __init__(self, nombre, descripcion ):
         self.nombre = nombre
+        self.descripcion = descripcion
 
     def save(self):
         session.add(self)
@@ -25,3 +27,6 @@ class Categorias(Base):
     def delete(self):
         session.delete(self)
         session.commit()
+        
+    def to_dict(self):
+        return {column.name: getattr(self, column.name) for column in self.__table__.columns}
